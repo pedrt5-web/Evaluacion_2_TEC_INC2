@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tecnología de Incendios II — IUTEMAR | Curso Interactivo</title>
+  <style>
+    :root {
+      --bg-page: #f3f5f8;
+      --bg-surface: #ffffff;
+      --bg-muted: #eef2f6;
+      --primary: #1d3557;
+      --primary-dark: #12233b;
+      --accent: #c1121f;
+      --accent-soft: #fdecec;
+      --success: #1b6b3a;
+      --success-soft: #e6f5ec;
+      --warn: #9a5b00;
+      --warn-soft: #fff6e5;
+      --text-main: #18222f;
+      --text-muted: #526071;
+      --border: #d8e0e8;
+      --radius: 10px;
+      --shadow: 0 4px 16px rgba(18, 35, 59, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+
+    header.app-header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #ffffff;
+      padding: 18px 24px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-block h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-block p {
+      margin: 3px 0 0;
+      font-size: 0.86rem;
+      color: #dce6f2;
+    }
+
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill-stat {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 9px 15px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease, opacity 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-dark);
+    }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-accent:hover:not(:disabled) {
+      background-color: #9e0e18;
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-muted);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: #e2e8f0;
+    }
+
+    .btn-light-outline {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-light-outline:hover:not(:disabled) {
+      background-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .progress-strip {
+      max-width: 1120px;
+      margin: 12px auto 0;
+    }
+
+    .progress-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: #e6eef8;
+      margin-bottom: 5px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background-color: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: #4ade80;
+      transition: width 0.3s ease;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 22px auto 48px;
+      padding: 0 18px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background-color: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .tab-btn.exam-tab.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.3rem;
+      color: var(--primary-dark);
+    }
+
+    .card .lead {
+      margin: 0 0 18px;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .topic-box {
+      background-color: var(--bg-muted);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+
+    .topic-box h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: var(--primary-dark);
+    }
+
+    .topic-box p,
+    .topic-box ul {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .topic-box ul {
+      padding-left: 18px;
+    }
+
+    .topic-box li {
+      margin-bottom: 4px;
+    }
+
+    .formula-banner {
+      background-color: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 0.92rem;
+    }
+
+    .checkpoint-box {
+      border-top: 2px solid var(--bg-muted);
+      padding-top: 18px;
+      margin-top: 14px;
+    }
+
+    .checkpoint-box h3 {
+      margin: 0 0 12px;
+      font-size: 1.08rem;
+      color: var(--primary-dark);
+    }
+
+    .question-item {
+      background-color: #fafbfd;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .question-prompt {
+      font-weight: 600;
+      margin: 0 0 10px;
+      font-size: 0.96rem;
+    }
+
+    .option-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      font-size: 0.92rem;
+    }
+
+    .option-row:hover {
+      background-color: var(--bg-muted);
+    }
+
+    .option-row input {
+      margin-top: 3px;
+      cursor: pointer;
+    }
+
+    .feedback-box {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .feedback-box.correct {
+      display: block;
+      background-color: var(--success-soft);
+      color: var(--success);
+      border: 1px solid #9fd4b4;
+    }
+
+    .feedback-box.incorrect {
+      display: block;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #f5b7bd;
+    }
+
+    .module-footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .form-group input,
+    .form-group select {
+      padding: 9px 11px;
+      border: 1px solid #b8c4d0;
+      border-radius: 7px;
+      font-size: 0.92rem;
+      background-color: #ffffff;
+      color: var(--text-main);
+    }
+
+    .exam-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background-color: var(--bg-muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+
+    .timer-badge {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 1.25rem;
+      font-weight: 700;
+      background-color: var(--primary-dark);
+      color: #ffffff;
+      padding: 6px 14px;
+      border-radius: 8px;
+    }
+
+    .timer-badge.urgent {
+      background-color: var(--accent);
+      animation: pulseWarn 1s infinite;
+    }
+
+    @keyframes pulseWarn {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.72; }
+    }
+
+    .alert-banner {
+      padding: 12px 15px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+    }
+
+    .alert-info {
+      background-color: #e8f1fb;
+      color: #133b66;
+      border: 1px solid #b6d1f0;
+    }
+
+    .alert-warn {
+      background-color: var(--warn-soft);
+      color: var(--warn);
+      border: 1px solid #f3cf8d;
+    }
+
+    .alert-error {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #f3aeb5;
+    }
+
+    .alert-success {
+      background-color: var(--success-soft);
+      color: var(--success);
+      border: 1px solid #9fd4b4;
+    }
+
+    .result-summary {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      background-color: #f8fafc;
+      margin-top: 18px;
+    }
+
+    .status-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .status-aprobado {
+      background-color: var(--success-soft);
+      color: var(--success);
+    }
+
+    .status-reprobado {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Modal Instructor */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background-color: #ffffff;
+      border-radius: var(--radius);
+      max-width: 620px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+    }
+
+    .checkbox-inline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin: 8px 0 14px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <h1>Tecnología de Incendios II — IUTEMAR</h1>
+        <p>Prevención Legal (Decreto 2.195), Almacenamiento y Matrices Químicas, y Extintores (FONDONORMA 1040:2006)</p>
+      </div>
+      <div class="header-meta">
+        <span class="pill-stat" id="studyTimerDisplay">Tiempo de estudio: 00:00</span>
+        <button type="button" class="btn btn-light-outline" id="openInstructorBtn">⚙ Instructor</button>
+      </div>
+    </div>
+    <div class="progress-strip">
+      <div class="progress-label-row">
+        <span id="courseProgressText">Avance del curso: 0 / 4 comprobaciones completadas</span>
+        <span id="courseProgressPct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="courseProgressBar"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="nav-tabs" aria-label="Navegación del curso">
+      <button type="button" class="tab-btn active" data-view="mod1">Módulo 1: Decreto 2.195</button>
+      <button type="button" class="tab-btn" data-view="mod2">Módulo 2: Almacenamiento y Matriz UN</button>
+      <button type="button" class="tab-btn" data-view="mod3">Módulo 3: Elaboración de Matriz</button>
+      <button type="button" class="tab-btn" data-view="mod4">Módulo 4: FONDONORMA 1040:2006</button>
+      <button type="button" class="tab-btn exam-tab" data-view="exam">Evaluación Global</button>
+    </nav>
+
+    <!-- MÓDULO 1 -->
+    <section id="view-mod1" class="card view-section">
+      <h2>Módulo 1: Reglamento sobre Prevención de Incendio (Decreto N° 2.195)</h2>
+      <p class="lead">Gaceta Oficial N° 3.270 (E), 31/10/1983 (emitido 17/08/1983). Requisitos normativos de prevención, medios de escape, control de propagación y fiscalización en edificaciones y actividades.</p>
+
+      <div class="topics-grid">
+        <div class="topic-box">
+          <h3>Ámbito, Ubicación y Sustancias Peligrosas</h3>
+          <ul>
+            <li>Aplica en locales de trabajo, edificaciones con altura sobre el terreno mayor a 10 metros (oficinas, comercios, vivienda) y recintos de acceso público o reunión sin importar su altura (Art. 1).</li>
+            <li>Riesgos industriales de rápida propagación o explosión: edificaciones aisladas fuera de zonas pobladas o en zonas industriales previstas (Arts. 2 y 45).</li>
+            <li>Prohibida toda fuente de ignición donde se fabriquen, manipulen, traseguen o almacenen explosivos (Art. 3).</li>
+            <li>Transporte urbano de materiales reactivos, inflamables o radiactivos restringido entre las 9:00 p. m. y las 5:00 a. m., salvo permiso especial (Art. 4).</li>
+          </ul>
+        </div>
+
+        <div class="topic-box">
+          <h3>Control de Riesgos Operativos y Brigadas</h3>
+          <ul>
+            <li>Evitar escapes de gases o líquidos inflamables hacia fuentes de ignición, sótanos, cloacas, sumideros o desagües no industriales (Art. 5).</li>
+            <li>En productos orgánicos en silos, cavas o depósitos: controlar humedad y medir temperatura interior contra combustión espontánea (Art. 16); conectar a tierra cuerpos con electricidad estática (Art. 17).</li>
+            <li>Quemas de basura o desechos y fabricación/expendio de fuegos pirotécnicos requieren aprobación escrita o autorización del Cuerpo de Bomberos correspondiente (Arts. 19 y 20).</li>
+            <li>Obligación de adiestrar personal, integrar brigadas de prevención, mantener vigilancia diurna y nocturna (incluidos cierres y feriados) y notificar sustancias inflamables/explosivas (Arts. 21 y 22).</li>
+          </ul>
+        </div>
+
+        <div class="topic-box">
+          <h3>Medios de Escape, Propagación y Sanciones</h3>
+          <ul>
+            <li>Medios de escape libres de obstáculos, iluminados y señalizados; puertas resistentes al fuego, abriendo en sentido de salida y libres desde el interior (Arts. 31 y 32).</li>
+            <li>Escaleras (interiores, exteriores o mecánicas) con materiales resistentes al fuego; escaleras mecánicas se detienen automáticamente con la alarma y ninguna sigue en forma continua hacia niveles inferiores al principal de salida (Arts. 33 y 34).</li>
+            <li>Control de propagación vertical (ductos, escaleras, ascensores, fachadas) y horizontal (barreras cortafuego), Código Eléctrico Nacional, y ascensores de llamada preferencial desde 25 m de altura (Arts. 35, 36 y 37).</li>
+            <li>Responsabilidad penal por incendio según el Art. 357 del Código Penal (Art. 38); cierre temporal o definitivo y prohibición de eventos por incumplimiento (Arts. 39–43).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="checkpoint-box" id="checkpoint-mod1"></div>
+
+      <div class="module-footer-nav">
+        <span>Comprobación del Módulo 1</span>
+        <button type="button" class="btn btn-primary" onclick="switchView('mod2')">Ir al Módulo 2 →</button>
+      </div>
+    </section>
+
+    <!-- MÓDULO 2 -->
+    <section id="view-mod2" class="card view-section hidden">
+      <h2>Módulo 2: Seguridad en el Almacenamiento Químico y Matriz Guía UN</h2>
+      <p class="lead">Gestión preventiva, condiciones de instalaciones y envases, e interpretación preliminar de compatibilidad entre clases de peligro de Naciones Unidas (UN).</p>
+
+      <div class="topics-grid">
+        <div class="topic-box">
+          <h3>Gestión, Documentación y Contenedores</h3>
+          <ul>
+            <li>Minimizar cantidades almacenadas, establecer procedimientos de carga, descarga, trasvases y limpieza, y mantener inventario actualizado con fechas de adquisición y cantidades.</li>
+            <li>Conservar recipientes originales; si se realiza trasvase, etiquetar el nuevo envase con identidad, fabricante/importador, peligros físicos y de salud, y consultar siempre la Ficha de Datos de Seguridad (FDS).</li>
+            <li>No almacenar en zonas de tránsito (escaleras, salidas de vehículos, vestíbulos) ni de uso habitual (salas de descanso, baños); temperatura de referencia habitual entre 15 y 20 °C, protegida de luz solar directa.</li>
+            <li>Contención de derrames (cubetos, drenajes, absorbentes) y estanterías con envases sobre paletas: líquidos de mayor capacidad o mayor peligrosidad en niveles inferiores.</li>
+          </ul>
+        </div>
+
+        <div class="topic-box">
+          <h3>Almacenamiento Especializado y Restricciones</h3>
+          <ul>
+            <li>Reactivos con el agua: lugares secos y ventilados con aviso visible que prohíba el agua en caso de incendio.</li>
+            <li>Inflamables: separados, bien ventilados y libres de focos de ignición; gases a presión separados y arriostrados; explosivos fuera del almacén principal en un polvorín.</li>
+            <li>Nunca almacenar productos que requieran agentes extintores incompatibles entre sí, ni apilar incompatibles verticalmente en la misma estantería.</li>
+            <li>Los productos sin peligros identificados en la FDS pueden actuar como separadores horizontales entre clases incompatibles.</li>
+          </ul>
+        </div>
+
+        <div class="topic-box">
+          <h3>Convenciones de la Matriz Guía (Clases UN)</h3>
+          <ul>
+            <li><strong>Verde (Almacenamiento permitido):</strong> pueden almacenarse juntos, verificando reactividad individual en la FDS.</li>
+            <li><strong>Amarillo (Precaución / restricciones):</strong> requiere revisar incompatibilidades en la FDS y condiciones específicas (barreras físicas, gabinetes para corrosivos en envases frágiles junto a inflamables, cubetos separados para corrosivos incompatibles como ácido sulfúrico e hidróxido de sodio). En la matriz final de la empresa debe resolverse a Rojo o Verde.</li>
+            <li><strong>Rojo (Almacenamiento no permitido):</strong> incompatibles; deben almacenarse por separado.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="checkpoint-box" id="checkpoint-mod2"></div>
+
+      <div class="module-footer-nav">
+        <button type="button" class="btn btn-secondary" onclick="switchView('mod1')">← Módulo 1</button>
+        <button type="button" class="btn btn-primary" onclick="switchView('mod3')">Ir al Módulo 3 →</button>
+      </div>
+    </section>
+
+    <!-- MÓDULO 3 -->
+    <section id="view-mod3" class="card view-section hidden">
+      <h2>Módulo 3: Proceso de Elaboración de la Matriz de Compatibilidad</h2>
+      <p class="lead">Metodología sistemática para pasar de la clasificación general de peligro a una matriz empresarial inequívoca y a la ubicación física segura en el almacén.</p>
+
+      <div class="topics-grid">
+        <div class="topic-box">
+          <h3>1. Inventario, FDS y Diseño en Tabla</h3>
+          <ul>
+            <li>Mantener inventario actualizado (cantidades y fechas de adquisición) y recopilar las FDS: Sección 14 (clasificación UN y transporte), Sección 10 (reactividad, estabilidad y reacciones peligrosas) y Sección 3 (composición de mezclas).</li>
+            <li>Evaluar condiciones de almacenamiento, cantidades máximas, tipos de envase y logística general (ventilación, emergencias, exceso de stock).</li>
+            <li>Construir una tabla de doble entrada (por ejemplo, en Excel) listando productos o clases verticalmente y horizontalmente (en orden inverso), tratada como matriz triangular para evitar redundancia de comparar una sustancia consigo misma.</li>
+          </ul>
+        </div>
+
+        <div class="topic-box">
+          <h3>2. Cruce Guía y Resolución Bicolor Obligatoria</h3>
+          <ul>
+            <li>Agrupar por clase de riesgo principal y cruzar en la matriz guía estándar para obtener indicación preliminar en Verde, Amarillo o Rojo.</li>
+            <li>Ante cruces <strong>Amarillos</strong>, verificar obligatoriamente composición e incompatibilidades en la Sección 10 de las FDS.</li>
+            <li>La matriz final de la empresa debe ser <strong>bicolor (solo Verde o Rojo)</strong>: no se admite un "tal vez". Incompatibilidades dentro de una misma clase (como ácido sulfúrico e hidróxido de sodio, ambos Clase 8) se resuelven como <strong>Rojo</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="topic-box">
+          <h3>3. Separadores, Reubicación y Plano Final</h3>
+          <ul>
+            <li>Identificar productos no regulados por UN o descritos como "no peligrosos" en la Sección 2 de la FDS para emplearlos como separadores entre clases incompatibles.</li>
+            <li>Reubicar casos especiales (gases comprimidos, explosivos, extremadamente reactivos) hacia polvorines, neveras especiales o áreas acordes a la infraestructura.</li>
+            <li>Plasmar la ubicación definitiva en el plano del almacén considerando pasillos, áreas de desplazamiento, salidas de emergencia, extintores y duchas, y ejecutar los movimientos físicos.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="checkpoint-box" id="checkpoint-mod3"></div>
+
+      <div class="module-footer-nav">
+        <button type="button" class="btn btn-secondary" onclick="switchView('mod2')">← Módulo 2</button>
+        <button type="button" class="btn btn-primary" onclick="switchView('mod4')">Ir al Módulo 4 →</button>
+      </div>
+    </section>
+
+    <!-- MÓDULO 4 -->
+    <section id="view-mod4" class="card view-section hidden">
+      <h2>Módulo 4: Carga Calorífica y Selección de Extintores (FONDONORMA 1040:2006)</h2>
+      <p class="lead">Norma Venezolana FONDONORMA 1040:2006 (revisión aprobada el 20/12/2006, sustituyendo a 1040:1989). Criterios de carga calorífica, potencial de efectividad, instalación y mantenimiento.</p>
+
+      <div class="formula-banner">
+        <strong>Carga Calorífica (CC):</strong> <code>CC = (Pt × Cb) / AT</code> (en <strong>Kcal/m²</strong>), donde <code>Pt</code> es el peso de los materiales combustibles de una misma clase en <strong>kg</strong>, <code>Cb</code> es el coeficiente de combustión en <strong>Kcal/kg</strong> y <code>AT</code> es el área total en <strong>m²</strong>. Coeficientes normativos: <strong>Clase A → Cb = 4444 Kcal/kg</strong>; <strong>Clase B → Cb = 8888 Kcal/kg</strong>. No aplica a Clases C, D y K. Clasificación de CC: <strong>Baja</strong> hasta 250.000 Kcal/m²; <strong>Media</strong> entre 250.000 y 500.000 Kcal/m²; <strong>Alta</strong> desde 500.000 Kcal/m² en adelante.
+      </div>
+
+      <div class="topics-grid">
+        <div class="topic-box">
+          <h3>Referencias, Fuegos y Niveles de Riesgo</h3>
+          <ul>
+            <li>Referencias asociadas: COVENIN 1114:2000 (potencial de efectividad), COVENIN 187:2003 (colores, símbolos y señales de seguridad) y COVENIN 1213:1998 (inspección y mantenimiento).</li>
+            <li>Clases de fuego: <strong>A</strong> (sólidos comunes: madera, papel, tela), <strong>B</strong> (líquidos inflamables, gases, aceites, pinturas), <strong>C</strong> (equipos eléctricos energizados), <strong>D</strong> (metales reactivos: sodio, magnesio, aluminio) y <strong>K</strong> (aceites y grasas de cocina).</li>
+            <li>Niveles de riesgo: <strong>Leve</strong> (baja combustibilidad, sin explosión), <strong>Moderado</strong> (materiales combustibles, posible humo) y <strong>Alto</strong> (gran magnitud de fuego, vapores tóxicos o explosión).</li>
+          </ul>
+        </div>
+
+        <div class="topic-box">
+          <h3>Potencial de Efectividad: Clases A y B</h3>
+          <ul>
+            <li><strong>Clase A:</strong> el potencial mínimo puede cubrirse con un extintor o la suma de potenciales según riesgo, carga calorífica y área (Tabla 3; si excede 1.500 m², tomar el de 1.500 m² más el área adicional).</li>
+            <li><strong>Clase B (profundidad menor o igual a 6 mm):</strong> se evalúa según carga calorífica y distancia máxima al usuario.</li>
+            <li><strong>Clase B (profundidad mayor a 6 mm):</strong> 1 unidad de potencial por cada 0,10 m² (10 unidades por m²) de superficie del recipiente, tanque o canal de mayor tamaño, con recorrido máximo no mayor a 15 m. <strong>Regla clave: no se pueden combinar extintores</strong> para alcanzar el potencial requerido en Clase B.</li>
+          </ul>
+        </div>
+
+        <div class="topic-box">
+          <h3>Instalación, Rotulación y Garantía</h3>
+          <ul>
+            <li>Ubicación de fácil acceso, clara identificación y sin obstrucciones, conforme a COVENIN 187.</li>
+            <li>Distancia máxima de recorrido al usuario: hasta <strong>20 m</strong> para Clase A y hasta <strong>15 m</strong> para Clase B.</li>
+            <li>Altura máxima de instalación de extintores manuales: no mayor a <strong>1,30 m</strong> desde el piso.</li>
+            <li>Rotulación en castellano en el cuerpo del extintor (fecha de fabricación, agente extinguidor, clase de fuego, potencial de efectividad e instrucciones de uso) y garantía mínima de <strong>5 años</strong> contra defectos mecánicos.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="checkpoint-box" id="checkpoint-mod4"></div>
+
+      <div class="module-footer-nav">
+        <button type="button" class="btn btn-secondary" onclick="switchView('mod3')">← Módulo 3</button>
+        <button type="button" class="btn btn-accent" onclick="switchView('exam')">Ir a Evaluación Global →</button>
+      </div>
+    </section>
+
+    <!-- EVALUACIÓN GLOBAL -->
+    <section id="view-exam" class="card view-section hidden">
+      <h2>Evaluación Global — Tecnología de Incendios II (IUTEMAR)</h2>
+      <p class="lead">Completa tus datos académicos para verificar tus oportunidades disponibles e iniciar el examen cronometrado con envío automático al agotarse el tiempo.</p>
+
+      <div id="examFeedbackArea"></div>
+
+      <div id="examSetupPanel">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="studentName">Nombre y Apellido *</label>
+            <input type="text" id="studentName" placeholder="Ej.: Pedro Pérez" required />
+          </div>
+          <div class="form-group">
+            <label for="studentIdUnit">Identificación / Sección *</label>
+            <input type="text" id="studentIdUnit" placeholder="Ej.: V-12345678 - Sección 4D61" required />
+          </div>
+        </div>
+
+        <div id="attemptStatusBox" class="alert-banner alert-info">
+          Configuración actual: <strong id="cfgSummaryText"></strong>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <button type="button" class="btn btn-secondary" id="checkAttemptsBtn">Verificar Oportunidades</button>
+          <button type="button" class="btn btn-accent" id="startExamBtn">Iniciar Evaluación Cronometrada</button>
+        </div>
+      </div>
+
+      <div id="examActivePanel" class="hidden">
+        <div class="exam-topbar">
+          <div>
+            <strong id="activeStudentSummary"></strong><br />
+            <span id="activeAttemptBadge" style="font-size:0.9rem; color:var(--primary-dark); font-weight:600;"></span>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:2px;">Tiempo restante</div>
+            <div class="timer-badge" id="examTimerDisplay">--:--</div>
+          </div>
+        </div>
+
+        <form id="globalExamForm"></form>
+
+        <div class="module-footer-nav">
+          <span id="examAnsweredCounter" style="font-size:0.9rem; color:var(--text-muted);">Respondidas: 0</span>
+          <button type="button" class="btn btn-primary" id="submitExamBtn">Enviar Evaluación</button>
+        </div>
+      </div>
+
+      <div id="examResultPanel" class="result-summary hidden"></div>
+    </section>
+  </main>
+
+  <!-- MODAL DEL INSTRUCTOR -->
+  <div class="modal-backdrop" id="instructorModal" role="dialog" aria-modal="true" aria-labelledby="instructorModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="instructorModalTitle">Configuración del Instructor — Tecnología de Incendios II</h2>
+        <button type="button" class="btn btn-secondary" id="closeInstructorBtn">✕</button>
+      </div>
+
+      <div id="instructorAuthView">
+        <p class="lead" style="margin-bottom:12px;">Ingresa la clave de acceso del instructor para modificar los parámetros del curso y la conexión con Google Apps Script.</p>
+        <div class="form-group">
+          <label for="instructorAuthInput">Clave del Instructor</label>
+          <input type="password" id="instructorAuthInput" placeholder="Ingresa la clave" />
+        </div>
+        <div id="instructorAuthMsg" class="alert-banner alert-error hidden">Clave incorrecta. Intenta nuevamente.</div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-primary" id="instructorLoginBtn">Ingresar</button>
+        </div>
+      </div>
+
+      <div id="instructorConfigView" class="hidden">
+        <div class="form-group">
+          <label for="cfgScriptUrl">URL Web App Google Apps Script (/exec)</label>
+          <input type="url" id="cfgScriptUrl" placeholder="https://script.google.com/macros/s/TU_ID_DE_IMPLEMENTACION/exec" />
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="cfgPasscode">Clave del Instructor (instructorPasscode)</label>
+            <input type="text" id="cfgPasscode" />
+          </div>
+          <div class="form-group">
+            <label for="cfgPassScore">Umbral Aprobatorio (%) (passScore)</label>
+            <input type="number" id="cfgPassScore" min="1" max="100" step="1" />
+          </div>
+          <div class="form-group">
+            <label for="cfgCheckpointCount">Preguntas por Checkpoint (checkpointQuestionsCount)</label>
+            <input type="number" id="cfgCheckpointCount" min="1" max="6" step="1" />
+          </div>
+          <div class="form-group">
+            <label for="cfgFinalExamCount">Preguntas Examen Global (finalExamQuestionsCount)</label>
+            <input type="number" id="cfgFinalExamCount" min="1" max="24" step="1" />
+          </div>
+          <div class="form-group">
+            <label for="cfgExamDuration">Duración Examen (min; 0 = sin límite) (examDurationMinutes)</label>
+            <input type="number" id="cfgExamDuration" min="0" max="180" step="1" />
+          </div>
+          <div class="form-group">
+            <label for="cfgMaxAttempts">Oportunidades por Participante (maxAttempts)</label>
+            <select id="cfgMaxAttempts">
+              <option value="1">1 oportunidad</option>
+              <option value="2">2 oportunidades</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="checkbox-inline">
+          <input type="checkbox" id="cfgRandomizeOptions" />
+          Mezclar aleatoriamente las alternativas de respuesta (randomizeOptions)
+        </label>
+
+        <div id="pingStatusBox" class="alert-banner hidden"></div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="testConnectionBtn">Probar Conexión (?ping=1)</button>
+          <button type="button" class="btn btn-secondary" id="resetDefaultCfgBtn">Restaurar Valores por Defecto</button>
+          <button type="button" class="btn btn-primary" id="saveInstructorCfgBtn">Guardar Cambios</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEYS = {
+      CONFIG: "iutemar_ti2_instructor_cfg_v1",
+      CHECKPOINTS: "iutemar_ti2_checkpoints_v1",
+      ATTEMPTS: "iutemar_ti2_attempts_v1",
+      PENDING_SUBMISSION: "iutemar_ti2_pending_submission_v1"
+    };
+
+    const COURSE_MODULES = [
+      {
+        id: "mod1",
+        title: "Módulo 1: Decreto 2.195",
+        evalName: "EVALUACION_GLOBAL_TI2_IUTEMAR",
+        checkpoints: [
+          {
+            id: "m1_q1",
+            q: "Según el Artículo 1 del Decreto N° 2.195, ¿en cuáles locales de trabajo o edificaciones rigen sus disposiciones y las resoluciones sobre prevención de incendios?",
+            options: [
+              "En edificaciones mayores a 10 m de altura para oficinas, comercios o vivienda, y en recintos de reunión o acceso público sin importar su altura",
+              "Únicamente en plantas químicas y refinerías con altura mayor a 25 metros",
+              "Solo en edificios multifamiliares construidos después de 1990"
+            ],
+            correct: 0,
+            explanation: "El Artículo 1 cubre locales de trabajo y edificaciones de más de 10 m sobre el nivel del terreno (oficinas, comercios o vivienda), así como recintos de concurrencia pública o reunión cualquiera que sea su altura."
+          },
+          {
+            id: "m1_q2",
+            q: "¿En qué horario se restringe el transporte por centros urbanos de materiales reactivos, inflamables o radiactivos según el Artículo 4 (salvo permiso especial)?",
+            options: [
+              "Entre las 6:00 a. m. y las 6:00 p. m.",
+              "Entre las 9:00 p. m. y las 5:00 a. m.",
+              "Entre las 12:00 m. y las 4:00 p. m."
+            ],
+            correct: 1,
+            explanation: "El Artículo 4 establece que no podrán transportarse por centros urbanos sino de noche, entre las 9:00 p. m. y las 5:00 a. m., salvo permiso especial para movilización diurna."
+          },
+          {
+            id: "m1_q3",
+            q: "De acuerdo con los artículos 16 y 17, ¿qué medidas preventivas se señalan para productos orgánicos almacenados y cuerpos susceptibles de electricidad estática?",
+            options: [
+              "Usar agua a presión directa y almacenar en sótanos sin ventilación",
+              "Controlar humedad y medir temperatura interior en depósitos orgánicos, y conectar a tierra cuerpos con electricidad estática",
+              "Eliminar las brigadas de prevención cuando exista vigilancia externa"
+            ],
+            correct: 1,
+            explanation: "El Artículo 16 indica controlar humedad y disponer medios para medir temperatura interior en silos, cavas o depósitos orgánicos, y el Artículo 17 exige conexión a tierra y control de chispas ante electricidad estática."
+          },
+          {
+            id: "m1_q4",
+            q: "Según los artículos 32, 34 y 37 del Decreto 2.195, ¿qué condición aplica a los medios de escape, escaleras mecánicas y ascensores en edificios de 25 m o más?",
+            options: [
+              "Las puertas de escape abren hacia adentro con llave y las escaleras mecánicas aceleran durante la alarma",
+              "Las puertas abren en dirección de salida y quedan libres desde el interior, las escaleras mecánicas se interrumpen con la alarma, y desde 25 m hay ascensores de llamada preferencial",
+              "Solo se exige señalización en escaleras exteriores"
+            ],
+            correct: 1,
+            explanation: "El Art. 32 exige apertura en sentido de salida y cerraduras libres desde el interior; el Art. 34C ordena interrumpir automáticamente escaleras mecánicas al activarse la alarma; y el Art. 37 exige ascensores de llamada preferencial desde 25 m de altura."
+          }
+        ]
+      },
+      {
+        id: "mod2",
+        title: "Módulo 2: Almacenamiento y Matriz UN",
+        evalName: "EVALUACION_GLOBAL_TI2_IUTEMAR",
+        checkpoints: [
+          {
+            id: "m2_q1",
+            q: "Cuando se realiza el trasvase de una sustancia química desde su envase original a otro recipiente, ¿qué corresponde hacer con el etiquetado?",
+            options: [
+              "Dejarlo sin etiqueta si se usará en el mismo turno",
+              "Etiquetar el nuevo recipiente con la información del original (identidad, fabricante/importador, peligros físicos y de salud)",
+              "Colocar únicamente el nombre comercial abreviado"
+            ],
+            correct: 1,
+            explanation: "El material indica utilizar los recipientes originales y, si se efectúa trasvase, etiquetar el nuevo envase con la información del original y consultar la FDS."
+          },
+          {
+            id: "m2_q2",
+            q: "En estanterías de almacenamiento de productos químicos, ¿cómo deben ubicarse los envases líquidos de mayor capacidad o mayor peligrosidad?",
+            options: [
+              "En los niveles superiores para evitar humedad del suelo",
+              "En los niveles inferiores y sobre paletas o estanterías, evitando el contacto directo con el suelo",
+              "Mezclados verticalmente con sustancias incompatibles"
+            ],
+            correct: 1,
+            explanation: "Los envases deben ir sobre paletas o estanterías (no directamente en el suelo) y los líquidos de mayor capacidad o mayor peligrosidad deben ubicarse abajo."
+          },
+          {
+            id: "m2_q3",
+            q: "En la Matriz Guía de Almacenamiento Químico (Clases UN), ¿qué significa un cruce en color AMARILLO?",
+            options: [
+              "Almacenamiento libre sin ninguna condición adicional",
+              "Precaución o posibles restricciones: revisar la FDS y condiciones específicas, resolviéndose a Rojo o Verde en la matriz final de la empresa",
+              "Prohibición absoluta de estar en el mismo edificio"
+            ],
+            correct: 1,
+            explanation: "El color Amarillo indica precaución y posibles restricciones que deben verificarse con la FDS (barreras físicas, gabinetes, cubetos separados) y resolverse a Rojo o Verde en la matriz final."
+          },
+          {
+            id: "m2_q4",
+            q: "¿Qué función pueden cumplir los productos no regulados o descritos como 'no peligrosos' en la FDS al organizar un almacén?",
+            options: [
+              "Sustituir los sistemas de ventilación y contención de derrames",
+              "Actuar como separadores (por ejemplo, en disposición horizontal) entre clases o productos incompatibles",
+              "Reemplazar el etiquetado de los inflamables"
+            ],
+            correct: 1,
+            explanation: "El material señala que los productos sin peligros identificados en la FDS pueden utilizarse como separadores para distanciar clases incompatibles."
+          }
+        ]
+      },
+      {
+        id: "mod3",
+        title: "Módulo 3: Elaboración de Matriz",
+        evalName: "EVALUACION_GLOBAL_TI2_IUTEMAR",
+        checkpoints: [
+          {
+            id: "m3_q1",
+            q: "¿Qué secciones de la Ficha de Datos de Seguridad (FDS) son clave al elaborar una matriz de compatibilidad para almacenamiento?",
+            options: [
+              "Sección 14 (clasificación UN / transporte), Sección 10 (reactividad, estabilidad e incompatibilidades) y Sección 3 (composición)",
+              "Únicamente la sección de precios y proveedores",
+              "Solo la fecha de impresión del catálogo"
+            ],
+            correct: 0,
+            explanation: "El procedimiento destaca consultar la Sección 14 (clasificación UN / transporte), la Sección 10 (reactividad, estabilidad y reacciones peligrosas) y la Sección 3 (composición química)."
+          },
+          {
+            id: "m3_q2",
+            q: "¿Cómo debe quedar resuelta la matriz de compatibilidad final elaborada por la empresa?",
+            options: [
+              "Con tres colores permanentes: Verde, Amarillo y 'Tal vez'",
+              "Bicolor: inequívocamente Verde (compatibles) o Rojo (incompatibles), sin dejar casos amarillos sin resolver",
+              "Solo con texto libre sin relación entre sustancias"
+            ],
+            correct: 1,
+            explanation: "La matriz final de la empresa debe resolverse en dos colores (Verde o Rojo), analizando las FDS para resolver los casos amarillos y las incompatibilidades internas de clase."
+          },
+          {
+            id: "m3_q3",
+            q: "¿Por qué se menciona al ácido sulfúrico y al hidróxido de sodio como ejemplo en el análisis de compatibilidad?",
+            options: [
+              "Porque ambos son gases inertes que no reaccionan",
+              "Porque ambos pertenecen a la Clase 8 (corrosivos), pero son incompatibles entre sí y deben separarse (resolución en Rojo y cubetos separados)",
+              "Porque se mezclan para neutralizar derrames en la misma estantería"
+            ],
+            correct: 1,
+            explanation: "Aunque ambos son corrosivos (Clase 8), reaccionan peligrosamente entre sí, por lo que constituyen una incompatibilidad dentro de la misma clase que debe resolverse en Rojo y con separación/cubetos adecuados."
+          },
+          {
+            id: "m3_q4",
+            q: "¿Qué se realiza en la etapa final de definición de ubicación tras resolver la matriz de compatibilidad?",
+            options: [
+              "Ubicar los productos en el plano del almacén considerando pasillos, desplazamientos, salidas de emergencia, extintores y duchas, y ejecutar los movimientos físicos",
+              "Eliminar el inventario para ahorrar tiempo",
+              "Colocar explosivos junto a sustancias inflamables en la entrada"
+            ],
+            correct: 0,
+            explanation: "El último paso consiste en definir la ubicación en el plano del almacén tomando en cuenta pasillos, circulación, salidas de emergencia, extintores y duchas, y realizar los movimientos físicos correspondientes."
+          }
+        ]
+      },
+      {
+        id: "mod4",
+        title: "Módulo 4: FONDONORMA 1040:2006",
+        evalName: "EVALUACION_GLOBAL_TI2_IUTEMAR",
+        checkpoints: [
+          {
+            id: "m4_q1",
+            q: "Según la Norma Venezolana FONDONORMA 1040:2006, ¿cuáles son los coeficientes de combustión (Cb) establecidos para calcular la carga calorífica en fuegos Clase A y Clase B?",
+            options: [
+              "Clase A: 1000 Kcal/kg y Clase B: 2000 Kcal/kg",
+              "Clase A: 4444 Kcal/kg y Clase B: 8888 Kcal/kg (no aplica a Clases C, D y K)",
+              "Clase A: 8888 Kcal/kg y Clase B: 4444 Kcal/kg"
+            ],
+            correct: 1,
+            explanation: "La norma fija Cb = 4444 Kcal/kg para materiales de fuego Clase A y Cb = 8888 Kcal/kg para Clase B, aplicando la fórmula CC = (Pt × Cb) / AT."
+          },
+          {
+            id: "m4_q2",
+            q: "¿Cuál es el rango de carga calorífica correspondiente a la clasificación MEDIA según FONDONORMA 1040:2006?",
+            options: [
+              "Hasta 250.000 Kcal/m²",
+              "Entre 250.000 y 500.000 Kcal/m²",
+              "Desde 500.000 Kcal/m² en adelante"
+            ],
+            correct: 1,
+            explanation: "La carga calorífica se clasifica en Baja (hasta 250.000 Kcal/m²), Media (entre 250.000 y 500.000 Kcal/m²) y Alta (desde 500.000 Kcal/m² en adelante)."
+          },
+          {
+            id: "m4_q3",
+            q: "Para fuegos Clase B con profundidad de líquido mayor a 6 mm, ¿cuál es el potencial de efectividad mínimo y la regla sobre combinar extintores?",
+            options: [
+              "1 unidad por cada 0,10 m² (10 unidades/m²) de superficie y se pueden sumar varios extintores pequeños",
+              "1 unidad por cada 0,10 m² (10 unidades/m²) de superficie del mayor recipiente/tanque/canal, y NO se pueden combinar extintores para alcanzar el potencial requerido",
+              "2 unidades por m² sin límite de distancia de recorrido"
+            ],
+            correct: 1,
+            explanation: "Para profundidad mayor a 6 mm en Clase B se exige 1 unidad de potencial por cada 0,10 m² (10/m²) y NO se pueden combinar extintores para alcanzar el potencial requerido, con distancia máxima de recorrido de 15 m."
+          },
+          {
+            id: "m4_q4",
+            q: "Según la sección de instalación, rotulación y mantenimiento (FONDONORMA 1040:2006 / COVENIN 1213), ¿cuál es la altura máxima del extintor manual al piso y la garantía mecánica mínima?",
+            options: [
+              "Altura máxima 1,80 m y garantía de 1 año",
+              "Altura máxima no mayor a 1,30 m del piso y certificado de garantía de 5 años contra defectos mecánicos",
+              "Altura máxima 1,00 m y rotulación solo en inglés"
+            ],
+            correct: 1,
+            explanation: "La altura máxima de extintores manuales no debe exceder 1,30 m desde el piso, la rotulación debe estar en castellano y los fabricantes deben ofrecer garantía mínima de 5 años contra defectos mecánicos."
+          }
+        ]
+      }
+    ];
+
+    // Banco consolidado de preguntas para el examen global (extraído del material de los 4 módulos)
+    const GLOBAL_QUESTION_BANK = COURSE_MODULES.flatMap((mod) =>
+      mod.checkpoints.map((item) => ({
+        ...item,
+        moduleId: mod.id,
+        moduleLabel: mod.title
+      }))
+    );
+
+    let state = {
+      activeView: "mod1",
+      studySeconds: 0,
+      completedCheckpoints: {},
+      config: null,
+      examQuestions: [],
+      examAnswers: {},
+      examEndTime: null,
+      examStartedAt: null,
+      examTimerInterval: null,
+      examSubmitted: false,
+      currentAttemptNumber: 1,
+      lastResultPayload: null
+    };
+
+    function normalizeIdentifier(raw) {
+      return String(raw || "").trim().toUpperCase().replace(/\s+/g, " ");
+    }
+
+    function formatSecondsMMSS(totalSec) {
+      const safe = Math.max(0, Math.floor(totalSec));
+      const mins = Math.floor(safe / 60);
+      const secs = safe % 60;
+      return String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getMergedConfig() {
+      let saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.CONFIG) || "{}");
+      } catch (e) {
+        saved = {};
+      }
+      const maxAtt = Number(saved.maxAttempts || DEFAULT_INSTRUCTOR_CONFIG.maxAttempts);
+      return {
+        instructorPasscode: saved.instructorPasscode || DEFAULT_INSTRUCTOR_CONFIG.instructorPasscode,
+        scriptUrl: (saved.scriptUrl !== undefined ? saved.scriptUrl : DEFAULT_INSTRUCTOR_CONFIG.scriptUrl).trim(),
+        passScore: Number(saved.passScore || DEFAULT_INSTRUCTOR_CONFIG.passScore),
+        checkpointQuestionsCount: Number(saved.checkpointQuestionsCount || DEFAULT_INSTRUCTOR_CONFIG.checkpointQuestionsCount),
+        finalExamQuestionsCount: Number(saved.finalExamQuestionsCount || DEFAULT_INSTRUCTOR_CONFIG.finalExamQuestionsCount),
+        examDurationMinutes: saved.examDurationMinutes !== undefined ? Number(saved.examDurationMinutes) : DEFAULT_INSTRUCTOR_CONFIG.examDurationMinutes,
+        maxAttempts: maxAtt === 1 ? 1 : 2,
+        randomizeOptions: saved.randomizeOptions !== undefined ? Boolean(saved.randomizeOptions) : Boolean(DEFAULT_INSTRUCTOR_CONFIG.randomizeOptions)
+      };
+    }
+
+    function saveConfigToStorage(cfg) {
+      localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(cfg));
+      state.config = getMergedConfig();
+      renderCheckpoints();
+      updateConfigSummaryUI();
+    }
+
+    function updateConfigSummaryUI() {
+      const cfg = state.config;
+      const durText = cfg.examDurationMinutes > 0 ? `${cfg.examDurationMinutes} min` : "Sin límite";
+      document.getElementById("cfgSummaryText").textContent =
+        `Umbral aprobatorio: ${cfg.passScore}% | Preguntas examen: ${cfg.finalExamQuestionsCount} | Duración: ${durText} | Oportunidades permitidas: ${cfg.maxAttempts}`;
+    }
+
+    function loadCheckpointsState() {
+      try {
+        state.completedCheckpoints = JSON.parse(localStorage.getItem(STORAGE_KEYS.CHECKPOINTS) || "{}");
+      } catch (e) {
+        state.completedCheckpoints = {};
+      }
+      updateCourseProgress();
+    }
+
+    function updateCourseProgress() {
+      const total = COURSE_MODULES.length;
+      const done = COURSE_MODULES.filter((m) => Boolean(state.completedCheckpoints[m.id])).length;
+      const pct = Math.round((done / total) * 100);
+      document.getElementById("courseProgressText").textContent = `Avance del curso: ${done} / ${total} comprobaciones completadas`;
+      document.getElementById("courseProgressPct").textContent = `${pct}%`;
+      document.getElementById("courseProgressBar").style.width = `${pct}%`;
+    }
+
+    function renderCheckpoints() {
+      const limit = Math.max(1, Math.min(4, state.config.checkpointQuestionsCount || 4));
+      COURSE_MODULES.forEach((mod) => {
+        const container = document.getElementById(`checkpoint-${mod.id}`);
+        if (!container) return;
+        const items = mod.checkpoints.slice(0, limit);
+        let html = `<h3>Comprobación rápida — ${mod.title}</h3>`;
+        items.forEach((qObj, idx) => {
+          html += `<div class="question-item" data-qid="${qObj.id}">`;
+          html += `<p class="question-prompt">${idx + 1}. ${qObj.q}</p>`;
+          qObj.options.forEach((optText, oIdx) => {
+            const inputName = `cp_${qObj.id}`;
+            const checkedAttr = state.completedCheckpoints[mod.id]?.answers?.[qObj.id] === oIdx ? "checked" : "";
+            html += `
+              <label class="option-row">
+                <input type="radio" name="${inputName}" value="${oIdx}" ${checkedAttr} />
+                <span>${optText}</span>
+              </label>
+            `;
+          });
+          html += `<div class="feedback-box" id="fb_${qObj.id}"></div>`;
+          html += `</div>`;
+        });
+        html += `<button type="button" class="btn btn-primary" onclick="evaluateCheckpoint('${mod.id}')">Verificar comprobación</button>`;
+        const savedInfo = state.completedCheckpoints[mod.id];
+        if (savedInfo) {
+          html += ` <span style="margin-left:10px; font-size:0.88rem; color:var(--success); font-weight:600;">Completada: ${savedInfo.score}/${savedInfo.total}</span>`;
+        }
+        container.innerHTML = html;
+      });
+    }
+
+    function evaluateCheckpoint(modId) {
+      const mod = COURSE_MODULES.find((m) => m.id === modId);
+      if (!mod) return;
+      const limit = Math.max(1, Math.min(4, state.config.checkpointQuestionsCount || 4));
+      const items = mod.checkpoints.slice(0, limit);
+      let correctCount = 0;
+      const answersMap = {};
+
+      items.forEach((qObj) => {
+        const selected = document.querySelector(`input[name="cp_${qObj.id}"]:checked`);
+        const fbEl = document.getElementById(`fb_${qObj.id}`);
+        if (!selected) {
+          fbEl.className = "feedback-box incorrect";
+          fbEl.textContent = "Selecciona una opción para evaluar esta pregunta. " + qObj.explanation;
+          return;
+        }
+        const chosenIdx = Number(selected.value);
+        answersMap[qObj.id] = chosenIdx;
+        if (chosenIdx === qObj.correct) {
+          correctCount++;
+          fbEl.className = "feedback-box correct";
+          fbEl.textContent = "Correcto. " + qObj.explanation;
+        } else {
+          fbEl.className = "feedback-box incorrect";
+          fbEl.textContent = "Incorrecto. " + qObj.explanation;
+        }
+      });
+
+      state.completedCheckpoints[modId] = {
+        score: correctCount,
+        total: items.length,
+        answers: answersMap
+      };
+      localStorage.setItem(STORAGE_KEYS.CHECKPOINTS, JSON.stringify(state.completedCheckpoints));
+      updateCourseProgress();
+    }
+
+    function switchView(viewName) {
+      state.activeView = viewName;
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.view === viewName);
+      });
+      document.querySelectorAll(".view-section").forEach((sec) => {
+        sec.classList.toggle("hidden", sec.id !== `view-${viewName}`);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function getLocalAttempts(normId, evalName) {
+      try {
+        const all = JSON.parse(localStorage.getItem(STORAGE_KEYS.ATTEMPTS) || "{}");
+        const key = `${evalName}__${normId}`;
+        return Array.isArray(all[key]) ? all[key] : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function recordLocalAttempt(normId, evalName, record) {
+      try {
+        const all = JSON.parse(localStorage.getItem(STORAGE_KEYS.ATTEMPTS) || "{}");
+        const key = `${evalName}__${normId}`;
+        if (!Array.isArray(all[key])) all[key] = [];
+        all[key].push(record);
+        localStorage.setItem(STORAGE_KEYS.ATTEMPTS, JSON.stringify(all));
+      } catch (e) {
+        // Ignorar errores de almacenamiento local
+      }
+    }
+
+    async function checkServerAttempts(normId, evalName) {
+      const url = state.config.scriptUrl;
+      if (!url) return null;
+      const sep = url.includes("?") ? "&" : "?";
+      const queryUrl = `${url}${sep}action=checkAttempts&identificacion=${encodeURIComponent(normId)}&modulo=${encodeURIComponent(evalName)}`;
+      const resp = await fetch(queryUrl, { method: "GET", cache: "no-store" });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      return await resp.json();
+    }
+
+    async function resolveAttemptsForStudent(normId, evalName) {
+      const localList = getLocalAttempts(normId, evalName);
+      let serverCount = 0;
+      let serverChecked = false;
+      let serverError = null;
+
+      if (state.config.scriptUrl) {
+        try {
+          const data = await checkServerAttempts(normId, evalName);
+          if (data && data.ok) {
+            serverCount = Number(data.attemptsUsed || 0);
+            serverChecked = true;
+          }
+        } catch (err) {
+          serverError = err.message || "No se pudo consultar el servidor";
+        }
+      }
+
+      const attemptsUsed = Math.max(localList.length, serverCount);
+      return {
+        attemptsUsed,
+        localCount: localList.length,
+        serverCount,
+        serverChecked,
+        serverError
+      };
+    }
+
+    function showExamAlert(type, message) {
+      const area = document.getElementById("examFeedbackArea");
+      area.innerHTML = `<div class="alert-banner alert-${type}">${message}</div>`;
+    }
+
+    async function handleCheckAttemptsClick() {
+      const rawName = document.getElementById("studentName").value.trim();
+      const rawId = document.getElementById("studentIdUnit").value.trim();
+      if (!rawName || !rawId) {
+        showExamAlert("warn", "Completa tu <strong>Nombre y Apellido</strong> e <strong>Identificación / Sección</strong> antes de verificar tus oportunidades.");
+        return;
+      }
+
+      const normId = normalizeIdentifier(rawId);
+      const evalName = "EVALUACION_GLOBAL_TI2_IUTEMAR";
+      showExamAlert("info", "Consultando oportunidades registradas para <strong>" + normId + "</strong>...");
+
+      const info = await resolveAttemptsForStudent(normId, evalName);
+      const maxAtt = state.config.maxAttempts;
+      const remaining = Math.max(0, maxAtt - info.attemptsUsed);
+
+      let sourceNote = info.serverChecked
+        ? `Verificado en servidor y navegador (Servidor: ${info.serverCount} | Local: ${info.localCount}).`
+        : `Verificado en navegador (${info.localCount} local)${info.serverError ? " — Aviso servidor: " + info.serverError : ""}.`;
+
+      if (remaining <= 0) {
+        showExamAlert(
+          "error",
+          `Has alcanzado el límite de <strong>${maxAtt}</strong> oportunidad(es) permitida(s) para <strong>${normId}</strong>. ${sourceNote}`
+        );
+      } else {
+        showExamAlert(
+          "success",
+          `Oportunidades utilizadas: <strong>${info.attemptsUsed} de ${maxAtt}</strong>. Te corresponde iniciar la <strong>Oportunidad ${info.attemptsUsed + 1} de ${maxAtt}</strong>. ${sourceNote}`
+        );
+      }
+    }
+
+    async function startTimedExam() {
+      const rawName = document.getElementById("studentName").value.trim();
+      const rawId = document.getElementById("studentIdUnit").value.trim();
+      if (!rawName || !rawId) {
+        showExamAlert("warn", "Debes ingresar tu <strong>Nombre y Apellido</strong> y tu <strong>Identificación / Sección</strong> para comenzar.");
+        return;
+      }
+
+      const normId = normalizeIdentifier(rawId);
+      const evalName = "EVALUACION_GLOBAL_TI2_IUTEMAR";
+      const maxAtt = state.config.maxAttempts;
+
+      const startBtn = document.getElementById("startExamBtn");
+      startBtn.disabled = true;
+      startBtn.textContent = "Verificando oportunidades...";
+
+      const info = await resolveAttemptsForStudent(normId, evalName);
+      startBtn.disabled = false;
+      startBtn.textContent = "Iniciar Evaluación Cronometrada";
+
+      if (info.attemptsUsed >= maxAtt) {
+        showExamAlert(
+          "error",
+          `No puedes iniciar un nuevo intento: ya registraste <strong>${info.attemptsUsed}</strong> de <strong>${maxAtt}</strong> oportunidad(es) permitida(s) para <strong>${normId}</strong>.`
+        );
+        return;
+      }
+
+      state.currentAttemptNumber = info.attemptsUsed + 1;
+      state.examSubmitted = false;
+      state.examAnswers = {};
+      state.lastResultPayload = null;
+      document.getElementById("examResultPanel").classList.add("hidden");
+      document.getElementById("examFeedbackArea").innerHTML = "";
+
+      const qCount = Math.max(1, Math.min(GLOBAL_QUESTION_BANK.length, state.config.finalExamQuestionsCount || 12));
+      const picked = shuffleArray(GLOBAL_QUESTION_BANK).slice(0, qCount).map((qItem, idx) => {
+        const indexedOptions = qItem.options.map((txt, origIdx) => ({ txt, origIdx }));
+        const finalOpts = state.config.randomizeOptions ? shuffleArray(indexedOptions) : indexedOptions;
+        return {
+          ...qItem,
+          examNumber: idx + 1,
+          renderedOptions: finalOpts
+        };
+      });
+
+      state.examQuestions = picked;
+      renderGlobalExamForm();
+
+      document.getElementById("examSetupPanel").classList.add("hidden");
+      document.getElementById("examActivePanel").classList.remove("hidden");
+      document.getElementById("activeStudentSummary").textContent = `${rawName} — ${normId}`;
+      document.getElementById("activeAttemptBadge").textContent = `Oportunidad ${state.currentAttemptNumber} de ${maxAtt}`;
+
+      const now = Date.now();
+      state.examStartedAt = now;
+      if (state.config.examDurationMinutes > 0) {
+        state.examEndTime = now + state.config.examDurationMinutes * 60 * 1000;
+        startCountdownTimer();
+      } else {
+        state.examEndTime = null;
+        const timerEl = document.getElementById("examTimerDisplay");
+        timerEl.classList.remove("urgent");
+        timerEl.textContent = "SIN LÍMITE";
+      }
+    }
+
+    function renderGlobalExamForm() {
+      const formEl = document.getElementById("globalExamForm");
+      let html = "";
+      state.examQuestions.forEach((qItem) => {
+        html += `<div class="question-item">`;
+        html += `<p class="question-prompt">${qItem.examNumber}. [${qItem.moduleLabel}] ${qItem.q}</p>`;
+        qItem.renderedOptions.forEach((optObj, rIdx) => {
+          const inputId = `ex_${qItem.id}_${rIdx}`;
+          html += `
+            <label class="option-row" for="${inputId}">
+              <input type="radio" id="${inputId}" name="ex_${qItem.id}" value="${optObj.origIdx}" onchange="onExamAnswerChange('${qItem.id}', ${optObj.origIdx})" />
+              <span>${optObj.txt}</span>
+            </label>
+          `;
+        });
+        html += `</div>`;
+      });
+      formEl.innerHTML = html;
+      updateExamAnsweredCounter();
+    }
+
+    function onExamAnswerChange(qId, origIdx) {
+      if (state.examSubmitted) return;
+      state.examAnswers[qId] = origIdx;
+      updateExamAnsweredCounter();
+    }
+
+    function updateExamAnsweredCounter() {
+      const answered = Object.keys(state.examAnswers).length;
+      document.getElementById("examAnsweredCounter").textContent = `Respondidas: ${answered} de ${state.examQuestions.length}`;
+    }
+
+    function startCountdownTimer() {
+      if (state.examTimerInterval) {
+        clearInterval(state.examTimerInterval);
+      }
+      const timerEl = document.getElementById("examTimerDisplay");
+
+      const tick = () => {
+        if (state.examSubmitted) {
+          clearInterval(state.examTimerInterval);
+          return;
+        }
+        const remainingSec = Math.ceil((state.examEndTime - Date.now()) / 1000);
+        if (remainingSec <= 0) {
+          timerEl.textContent = "00:00";
+          timerEl.classList.add("urgent");
+          clearInterval(state.examTimerInterval);
+          finalizeAndSubmitExam(true);
+          return;
+        }
+        timerEl.textContent = formatSecondsMMSS(remainingSec);
+        if (remainingSec <= 120) {
+          timerEl.classList.add("urgent");
+        } else {
+          timerEl.classList.remove("urgent");
+        }
+      };
+
+      tick();
+      state.examTimerInterval = setInterval(tick, 500);
+    }
+
+    function lockExamInputs() {
+      document.querySelectorAll('#globalExamForm input[type="radio"]').forEach((inp) => {
+        inp.disabled = true;
+      });
+      document.getElementById("submitExamBtn").disabled = true;
+    }
+
+    async function finalizeAndSubmitExam(isAutoByTime) {
+      if (state.examSubmitted) return;
+      state.examSubmitted = true;
+      if (state.examTimerInterval) {
+        clearInterval(state.examTimerInterval);
+      }
+      lockExamInputs();
+
+      const rawName = document.getElementById("studentName").value.trim();
+      const normId = normalizeIdentifier(document.getElementById("studentIdUnit").value.trim());
+      const evalName = "EVALUACION_GLOBAL_TI2_IUTEMAR";
+      const maxAtt = state.config.maxAttempts;
+
+      let aciertos = 0;
+      const modStats = {};
+      state.examQuestions.forEach((qItem) => {
+        if (!modStats[qItem.moduleId]) {
+          modStats[qItem.moduleId] = { ok: 0, total: 0 };
+        }
+        modStats[qItem.moduleId].total++;
+        if (state.examAnswers[qItem.id] === qItem.correct) {
+          aciertos++;
+          modStats[qItem.moduleId].ok++;
+        }
+      });
+
+      const totalPreguntas = state.examQuestions.length;
+      const calificacion = totalPreguntas > 0 ? Number(((aciertos / totalPreguntas) * 100).toFixed(2)) : 0;
+      const estado = calificacion >= state.config.passScore ? "APROBADO" : "REPROBADO";
+      const elapsedSec = state.examStartedAt ? Math.max(1, Math.round((Date.now() - state.examStartedAt) / 1000)) : 0;
+      const elapsedFormatted = formatSecondsMMSS(elapsedSec);
+      const submissionMode = isAutoByTime ? "ENVÍO AUTOMÁTICO POR TIEMPO AGOTADO" : "ENVÍO MANUAL";
+
+      const modBreakdown = Object.entries(modStats)
+        .map(([mId, st]) => `${mId.toUpperCase()}=${st.ok}/${st.total}`)
+        .join(", ");
+
+      const observaciones = [
+        `Intento ${state.currentAttemptNumber}/${maxAtt}`,
+        submissionMode,
+        `Tiempo examen: ${elapsedFormatted}`,
+        `Estudio total: ${formatSecondsMMSS(state.studySeconds)}`,
+        `Desglose: ${modBreakdown}`
+      ].join(" | ");
+
+      const payload = {
+        nombre: rawName,
+        identificacion: normId,
+        modulo: evalName,
+        aciertos: aciertos,
+        total: totalPreguntas,
+        calificacion: calificacion,
+        estado: estado,
+        maxAttempts: maxAtt,
+        observaciones: observaciones
+      };
+
+      state.lastResultPayload = payload;
+      recordLocalAttempt(normId, evalName, {
+        fecha: new Date().toISOString(),
+        calificacion,
+        estado,
+        intento: state.currentAttemptNumber
+      });
+
+      renderResultSummary(payload, "Enviando resultado al servidor...", "info", false);
+      await sendPayloadToServer(payload);
+    }
+
+    function renderResultSummary(payload, syncMessage, syncType, showRetry) {
+      const panel = document.getElementById("examResultPanel");
+      panel.classList.remove("hidden");
+      const badgeClass = payload.estado === "APROBADO" ? "status-aprobado" : "status-reprobado";
+      const retryHtml = showRetry
+        ? `<div style="margin-top:10px;"><button type="button" class="btn btn-accent" onclick="retryLastSubmission()">Reintentar envío</button></div>`
+        : "";
+
+      panel.innerHTML = `
+        <h3 style="margin-top:0; color:var(--primary-dark);">Comprobante de Evaluación — Tecnología de Incendios II</h3>
+        <p><strong>Participante:</strong> ${payload.nombre} (${payload.identificacion})</p>
+        <p><strong>Aciertos:</strong> ${payload.aciertos} / ${payload.total} &nbsp;|&nbsp; <strong>Calificación:</strong> ${payload.calificacion.toFixed(2)}% &nbsp;|&nbsp; <span class="status-tag ${badgeClass}">${payload.estado}</span></p>
+        <p style="font-size:0.88rem; color:var(--text-muted);"><strong>Detalle:</strong> ${payload.observaciones}</p>
+        <div class="alert-banner alert-${syncType}" style="margin-bottom:0;">${syncMessage}${retryHtml}</div>
+      `;
+    }
+
+    async function sendPayloadToServer(payload) {
+      const url = state.config.scriptUrl;
+      if (!url) {
+        localStorage.setItem(STORAGE_KEYS.PENDING_SUBMISSION, JSON.stringify(payload));
+        renderResultSummary(
+          payload,
+          "Resultado guardado localmente. No hay URL de Google Apps Script configurada aún; configura la URL en ⚙ Instructor y pulsa Reintentar envío.",
+          "warn",
+          true
+        );
+        return;
+      }
+
+      try {
+        // Uso de text/plain evita preflight CORS en Web Apps de Google Apps Script y permite leer JSON en la respuesta
+        const resp = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const data = await resp.json();
+
+        if (data && data.ok) {
+          localStorage.removeItem(STORAGE_KEYS.PENDING_SUBMISSION);
+          renderResultSummary(
+            payload,
+            `Registro guardado correctamente en Google Sheets. <strong>ID Registro:</strong> ${data.idRegistro || "Generado"}`,
+            "success",
+            false
+          );
+        } else if (data && data.error === "MAX_ATTEMPTS_REACHED") {
+          renderResultSummary(
+            payload,
+            `El servidor rechazó el registro porque ya se alcanzó el límite máximo de oportunidades (${data.attemptsUsed || state.config.maxAttempts}).`,
+            "error",
+            false
+          );
+        } else {
+          localStorage.setItem(STORAGE_KEYS.PENDING_SUBMISSION, JSON.stringify(payload));
+          renderResultSummary(
+            payload,
+            `El servidor respondió con un aviso: ${data?.message || "Error al guardar"}. Puedes reintentar el envío.`,
+            "warn",
+            true
+          );
+        }
+      } catch (err) {
+        localStorage.setItem(STORAGE_KEYS.PENDING_SUBMISSION, JSON.stringify(payload));
+        renderResultSummary(
+          payload,
+          `Error de conexión al enviar al servidor (${err.message || "red no disponible"}). Tu calificación está protegida; pulsa Reintentar envío.`,
+          "warn",
+          true
+        );
+      }
+    }
+
+    async function retryLastSubmission() {
+      let payload = state.lastResultPayload;
+      if (!payload) {
+        try {
+          payload = JSON.parse(localStorage.getItem(STORAGE_KEYS.PENDING_SUBMISSION) || "null");
+        } catch (e) {
+          payload = null;
+        }
+      }
+      if (!payload) return;
+      renderResultSummary(payload, "Reintentando envío al servidor...", "info", false);
+      await sendPayloadToServer(payload);
+    }
+
+    // Modal Instructor
+    function openInstructorModal() {
+      document.getElementById("instructorModal").classList.add("open");
+      document.getElementById("instructorAuthView").classList.remove("hidden");
+      document.getElementById("instructorConfigView").classList.add("hidden");
+      document.getElementById("instructorAuthInput").value = "";
+      document.getElementById("instructorAuthMsg").classList.add("hidden");
+      document.getElementById("pingStatusBox").classList.add("hidden");
+    }
+
+    function closeInstructorModal() {
+      document.getElementById("instructorModal").classList.remove("open");
+    }
+
+    function handleInstructorLogin() {
+      const entered = document.getElementById("instructorAuthInput").value;
+      if (entered === state.config.instructorPasscode) {
+        document.getElementById("instructorAuthView").classList.add("hidden");
+        document.getElementById("instructorConfigView").classList.remove("hidden");
+        populateInstructorForm();
+      } else {
+        document.getElementById("instructorAuthMsg").classList.remove("hidden");
+      }
+    }
+
+    function populateInstructorForm() {
+      const c = state.config;
+      document.getElementById("cfgScriptUrl").value = c.scriptUrl || "";
+      document.getElementById("cfgPasscode").value = c.instructorPasscode;
+      document.getElementById("cfgPassScore").value = c.passScore;
+      document.getElementById("cfgCheckpointCount").value = c.checkpointQuestionsCount;
+      document.getElementById("cfgFinalExamCount").value = c.finalExamQuestionsCount;
+      document.getElementById("cfgExamDuration").value = c.examDurationMinutes;
+      document.getElementById("cfgMaxAttempts").value = String(c.maxAttempts);
+      document.getElementById("cfgRandomizeOptions").checked = Boolean(c.randomizeOptions);
+    }
+
+    function handleSaveInstructorConfig() {
+      const maxAttVal = Number(document.getElementById("cfgMaxAttempts").value) === 1 ? 1 : 2;
+      const newCfg = {
+        instructorPasscode: document.getElementById("cfgPasscode").value.trim() || DEFAULT_INSTRUCTOR_CONFIG.instructorPasscode,
+        scriptUrl: document.getElementById("cfgScriptUrl").value.trim(),
+        passScore: Number(document.getElementById("cfgPassScore").value) || 75,
+        checkpointQuestionsCount: Number(document.getElementById("cfgCheckpointCount").value) || 4,
+        finalExamQuestionsCount: Number(document.getElementById("cfgFinalExamCount").value) || 12,
+        examDurationMinutes: Math.max(0, Number(document.getElementById("cfgExamDuration").value)),
+        maxAttempts: maxAttVal,
+        randomizeOptions: document.getElementById("cfgRandomizeOptions").checked
+      };
+      saveConfigToStorage(newCfg);
+      const box = document.getElementById("pingStatusBox");
+      box.className = "alert-banner alert-success";
+      box.textContent = "Configuración guardada correctamente en este navegador.";
+      box.classList.remove("hidden");
+    }
+
+    function handleResetDefaultConfig() {
+      localStorage.removeItem(STORAGE_KEYS.CONFIG);
+      state.config = getMergedConfig();
+      populateInstructorForm();
+      renderCheckpoints();
+      updateConfigSummaryUI();
+      const box = document.getElementById("pingStatusBox");
+      box.className = "alert-banner alert-info";
+      box.textContent = "Se restauraron los valores definidos en DEFAULT_INSTRUCTOR_CONFIG.";
+      box.classList.remove("hidden");
+    }
+
+    async function handleTestConnection() {
+      const urlInput = document.getElementById("cfgScriptUrl").value.trim() || state.config.scriptUrl;
+      const box = document.getElementById("pingStatusBox");
+      box.classList.remove("hidden");
+
+      if (!urlInput) {
+        box.className = "alert-banner alert-warn";
+        box.textContent = "Ingresa primero la URL del Web App de Google Apps Script (/exec).";
+        return;
+      }
+
+      box.className = "alert-banner alert-info";
+      box.textContent = "Probando conexión (?ping=1)...";
+
+      try {
+        const sep = urlInput.includes("?") ? "&" : "?";
+        const resp = await fetch(`${urlInput}${sep}ping=1`, { method: "GET", cache: "no-store" });
+        const data = await resp.json();
+        if (resp.ok && data && data.ok) {
+          box.className = "alert-banner alert-success";
+          box.textContent = `Conexión exitosa (${data.status || "online"}) con la hoja "${data.sheet || "Resultados_Evaluacion"}".`;
+        } else {
+          box.className = "alert-banner alert-error";
+          box.textContent = "El servicio respondió sin confirmación OK. Verifica la implementación del Web App.";
+        }
+      } catch (err) {
+        box.className = "alert-banner alert-error";
+        box.textContent = `Error al probar conexión: ${err.message || "verifica la URL /exec y permisos de acceso"}`;
+      }
+    }
+
+    function initApp() {
+      state.config = getMergedConfig();
+      loadCheckpointsState();
+      renderCheckpoints();
+      updateConfigSummaryUI();
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchView(btn.dataset.view));
+      });
+
+      document.getElementById("openInstructorBtn").addEventListener("click", openInstructorModal);
+      document.getElementById("closeInstructorBtn").addEventListener("click", closeInstructorModal);
+      document.getElementById("instructorLoginBtn").addEventListener("click", handleInstructorLogin);
+      document.getElementById("saveInstructorCfgBtn").addEventListener("click", handleSaveInstructorConfig);
+      document.getElementById("resetDefaultCfgBtn").addEventListener("click", handleResetDefaultConfig);
+      document.getElementById("testConnectionBtn").addEventListener("click", handleTestConnection);
+
+      document.getElementById("checkAttemptsBtn").addEventListener("click", handleCheckAttemptsClick);
+      document.getElementById("startExamBtn").addEventListener("click", startTimedExam);
+      document.getElementById("submitExamBtn").addEventListener("click", () => finalizeAndSubmitExam(false));
+
+      setInterval(() => {
+        state.studySeconds += 1;
+        document.getElementById("studyTimerDisplay").textContent = `Tiempo de estudio: ${formatSecondsMMSS(state.studySeconds)}`;
+      }, 1000);
+    }
+  </script>
+
+  <!-- CONFIGURACIÓN POR DEFECTO DEL INSTRUCTOR (PEGA AQUÍ TU URL /exec SI DESEAS FIJARLA EN EL CÓDIGO) -->
+  <script>
+    const DEFAULT_INSTRUCTOR_CONFIG = {
+      instructorPasscode: "FUEGO2026",
+      scriptUrl: "https://script.google.com/macros/s/AKfycbxznnogiOhjR4jozgHfhCf15SjGcKPj6YdyGHEHL2foldy79TGaIonPLjmALvVS_ldt/exec",
+      passScore: 75,
+      checkpointQuestionsCount: 4,
+      finalExamQuestionsCount: 20,
+      examDurationMinutes: 15,
+      maxAttempts: 2,
+      randomizeOptions: false
+    };
+
+    initApp();
+  </script>
+</body>
+</html>
